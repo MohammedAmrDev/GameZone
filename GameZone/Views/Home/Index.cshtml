@@ -1,0 +1,35 @@
+﻿@model IEnumerable<Game>
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+@if (!Model.Any()) {
+   <div class="alert alert-dismissible alert-warning mt-5">
+       <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+       <h4 class="alert-heading">No Games!</h4>
+       <p class="mb-0">No games were added yet.</p>
+   </div>
+}
+
+<div class="row mt-5">
+    @foreach (var game in Model)
+    {
+        <div class="col-lg-4 col-md-6">
+            <a asp-controller="Games" asp-action="Details" asp-route-id="@game.Id" class="card">
+                <div class="card-body h-300" style="background-image: url(@(FileSettings.GamesCoversPath + "/" + game.Cover)); background-size: cover; background-position: center; height: 500px; border-radius: 8px;">
+                    <span class="badge bg-primary">@game.Category?.Name</span>
+               </div>
+               <div class="card-footer d-flex text-muted ">
+                  <div>@game.Name</div>
+                  <div class="ms-auto">
+                        @foreach (var device in game.GameDevices)
+                        {
+                            <i class="@device.Device.Icon"></i>
+                        }
+                    </div>
+               </div>
+            </a>
+        </div>
+    }
+</div>

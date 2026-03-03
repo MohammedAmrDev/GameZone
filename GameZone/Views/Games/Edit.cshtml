@@ -1,0 +1,63 @@
+﻿@model EditGameFormViewModel
+
+@{
+	ViewData["Title"] = "Edit Game";
+}
+
+<h5>Edit Game</h5>
+
+<form asp-controller="Games" enctype="multipart/form-data">
+	<div class="row">
+		<div class="col-md-6">
+			<div class="form-group">
+				<label asp-for="Name" class="form-label mt-4"></label>
+				<input type="text" asp-for="Name" class="form-control" />
+				<span asp-validation-for="Name" class="text-danger"></span>
+			</div>
+
+			<div class="form-group">
+				<label asp-for="SelectedCategoryId" class="form-label mt-4"></label>
+				<select asp-for="SelectedCategoryId" class="form-control" asp-items="Model.Categories">
+					<option value="">-- Select Category --</option>
+				</select>
+				<span asp-validation-for="SelectedCategoryId" class="text-danger"></span>
+			</div>
+
+			<div class="form-group">
+				<label asp-for="SelectedDevicesIds" class="form-label mt-4"></label>
+				<select multiple="" asp-for="SelectedDevicesIds" class="form-control" asp-items="Model.Devices">
+					<option>-- Select Devices --</option>
+				</select>
+				<span asp-validation-for="SelectedDevicesIds" class="text-danger"></span>
+			</div>
+
+			<div class="form-group">
+				<label asp-for="Description" class="form-label mt-4"></label>
+				<textarea asp-for="Description" class="form-control"></textarea>
+				<span asp-validation-for="Description" class="text-danger"></span>
+			</div>
+
+			<div class="form-group">
+				<label asp-for="Cover" class="form-label mt-4">Default file input example</label>
+				<input class="form-control" asp-for="Cover" type="file"
+					   data-rule-extension="@FileSettings.AllowedExtensions.Replace(".", String.Empty)"
+					   data-msg-extension="Not allowed extension"
+					   data-rule-filesize="@FileSettings.MaxFileSizeInByte"
+					   data-msg-filesize="Max size is @FileSettings.MaxFileSizeInMB MB">
+				<small id="emailHelp" class="form-text text-muted">Only @FileSettings.AllowedExtensions files are allowed with max size @(FileSettings.MaxFileSizeInMB)MB</small>
+				<span asp-validation-for="Cover" class="text-danger d-block"></span>
+			</div>
+			<button type="submit" class="btn btn-primary mt-4">Edit</button>
+		</div>
+		<div class="col-md-6 text-end">
+			<img alt="Cover" style="border-radius: 8px;" class="img-fluid mt-4 cover-preview" src="~/@($"{FileSettings.GamesCoversPath}/{Model.CurrentCoverName}")" />
+		</div>
+	</div>
+</form>
+
+@section Scripts {
+	@await Html.PartialAsync("_ValidationScriptsPartial")
+	<script src="~/lib/jquery-validation/dist/additional-methods.min.js"></script>
+	<script src="~/js/file-size.js" asp-append-version="true"></script>
+	<script src="~/js/cover-preview.js" asp-append-version="true"></script>
+}
